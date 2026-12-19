@@ -1,0 +1,37 @@
+# Hex with Docker Compose.
+#   docker compose -f examples/docker-compose.yml up hex                         # scan ./models
+#   docker compose -f examples/docker-compose.yml --profile update run --rm hex-updater   # refresh the DB
+# Paths are relative to this file's directory; adjust ./models to your model directory.
+services:
+  hex:
+    image: layerd/hex:5.1.0
+    volumes:
+      - ./models:/scan:ro                 # scan target, read-only
+      - hex-data:/home/hex/.layerd/hex    # vulnerability DB installed by hex-updater (optional)
+      - ./reports:/output                 # must be writable by uid 1000
+    environment:
+      - HEX_TIMEOUT=600
+    command: ["/scan", "--json", "--output", "/output/report.json"]
+    network_mode: none                    # scans never use the network
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp/hex:noexec,nosuid,size=2g    # Hex spools decompressed data here
+
+  hex-updater:
+    image: layerd/hex:5.1.0
+    volumes:
+      - hex-data:/home/hex/.layerd/hex
+    command: ["update"]                   # the only step that needs network access
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    profiles:
+      - update
+
+volumes:
+  hex-data:

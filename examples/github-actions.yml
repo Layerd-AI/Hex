@@ -1,0 +1,27 @@
+# .github/workflows/hex.yml
+name: Hex model scan
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  hex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Exit codes: 0 clean, 1 CRITICAL/HIGH finding, 3 incomplete scan. Any non-zero fails the job.
+      # Pin the image by digest for reproducible results (see the release notes).
+      - name: Scan with Hex
+        run: |
+          docker run --rm --network none \
+            -v "$GITHUB_WORKSPACE:/scan:ro" \
+            layerd/hex:5.1.0 /scan --json > "$RUNNER_TEMP/hex-results.json"
+
+      - name: Upload Hex report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hex-results
+          path: ${{ runner.temp }}/hex-results.json

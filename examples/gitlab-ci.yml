@@ -1,0 +1,12 @@
+# .gitlab-ci.yml
+hex_scan:
+  image:
+    name: layerd/hex:5.1.0
+    entrypoint: [""]          # the image's entrypoint is `hex`; GitLab needs a shell
+  script:
+    # Exit codes: 0 clean, 1 CRITICAL/HIGH finding, 3 incomplete scan. Any non-zero fails the job.
+    - hex . --json --output hex-report.json
+  artifacts:
+    when: always
+    paths:
+      - hex-report.json       # Hex's own JSON format (not SARIF)

@@ -1,0 +1,25 @@
+// Declarative pipeline stage that scans the workspace with Hex.
+pipeline {
+  agent any
+  stages {
+    stage('Hex scan') {
+      agent {
+        docker {
+          image 'layerd/hex:5.1.0'
+          // The image's entrypoint is `hex`; Jenkins needs a shell.
+          args '--entrypoint=""'
+          reuseNode true
+        }
+      }
+      steps {
+        // Exit codes: 0 clean, 1 CRITICAL/HIGH finding, 3 incomplete scan. Any non-zero fails the stage.
+        sh 'hex "$WORKSPACE" --json --output hex-report.json'
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'hex-report.json', allowEmptyArchive: true
+        }
+      }
+    }
+  }
+}

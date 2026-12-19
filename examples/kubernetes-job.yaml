@@ -1,0 +1,53 @@
+# Kubernetes Job that scans a volume with Hex and writes a JSON report.
+# Hex runs once and exits: use a Job, not a Deployment.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hex-scan
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+      - name: hex
+        image: layerd/hex:5.1.0
+        args: ["/scan", "--json", "--output", "/output/report.json"]
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+              - ALL
+        resources:
+          limits:
+            memory: "1Gi"
+            cpu: "1"
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+        volumeMounts:
+        - name: scan-data
+          mountPath: /scan
+          readOnly: true
+        - name: hex-data
+          mountPath: /home/hex/.layerd/hex
+        - name: output
+          mountPath: /output
+        - name: tmp
+          mountPath: /tmp/hex
+      volumes:
+      - name: scan-data
+        persistentVolumeClaim:
+          claimName: scan-data-pvc
+      - name: hex-data
+        persistentVolumeClaim:
+          claimName: hex-data-pvc
+      - name: output
+        emptyDir: {}
+      - name: tmp
+        emptyDir: {}
