@@ -1,0 +1,39 @@
+Hex AI Model Security Scanner
+Copyright 2026 Layerd AI
+
+Hex is licensed under the Apache License, Version 2.0, subject to the
+"Commons Clause" License Condition v1.0; see LICENSE. The vulnerability data
+described below is excepted from the Commons Clause.
+
+Vulnerability data
+
+The vulnerability data embedded in or published with Hex is not subject to the Commons Clause License Condition and remains under its original licences, CC-BY-4.0 and Apache-2.0, as listed in NOTICE.
+
+Hex's offline vulnerability database (hexvulndb-v1.bin) is built from the
+OSV.dev PyPI export (https://osv.dev,
+https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip), which
+aggregates the sources below. The data has been modified: records are
+normalised, advisories that alias each other are merged, version ranges are
+converted to PEP 440 intervals, and summaries are cleaned and truncated.
+
+- GitHub Advisory Database (GHSA)
+  https://github.com/github/advisory-database
+  Licence: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Modified as described above.
+
+- PyPA Advisory Database (PYSEC)
+  https://github.com/pypa/advisory-database
+  Licence: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Modified as described above.
+
+- OSS-Fuzz vulnerabilities
+  https://github.com/google/oss-fuzz-vulns
+  Licence: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Modified as described above.
+
+- OpenSSF Malicious Packages (MAL)
+  https://github.com/ossf/malicious-packages
+  Licence: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  Modified as described above.
+
+No endorsement by the source projects is implied.

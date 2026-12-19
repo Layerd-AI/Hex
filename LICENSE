@@ -213,3 +213,23 @@ Software: Hex AI Model Security Scanner
 License: Apache 2.0
 
 Licensor: Layerd AI
+
+================================================================================
+
+Vulnerability data
+
+The vulnerability data embedded in or published with Hex is not subject to the Commons Clause License Condition and remains under its original licences, CC-BY-4.0 and Apache-2.0, as listed in NOTICE.
+
+This covers the offline vulnerability database (hexvulndb-v1.bin and its
+manifest and signature), whether embedded in the Hex binary or Docker image or
+published as a release of https://github.com/Layerd-AI/layerd-hex-vulndb, and
+the OSV-derived test data listed in NOTICE. That data is derived from OSV
+(https://osv.dev) and is used under:
+
+  CC-BY-4.0   https://creativecommons.org/licenses/by/4.0/
+              (GitHub Advisory Database, PyPA Advisory Database, OSS-Fuzz)
+  Apache-2.0  https://www.apache.org/licenses/LICENSE-2.0
+              (OpenSSF Malicious Packages)
+
+The Commons Clause License Condition above continues to apply to the rest of
+the Software.
